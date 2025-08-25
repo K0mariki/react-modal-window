@@ -1,19 +1,6 @@
 import { useState } from "react";
 import "./index.css";
-import Button from "./components/Button"
-
-//Rus
-// 1. Создайте отдельные компоненты:
-//    - Button: универсальный компонент кнопки.
-//    - Modal: универсальный компонент модального окна.
-//    - Main: компонент, представляющий основное содержимое приложения.
-
-// 2. Разместите файлы компонентов:
-//    - Поместите компоненты Button, Modal и Main в отдельные файлы внутри папки src/components.
-
-// 3. Экспортируйте и импортируйте компоненты:
-//    - Экспортируйте Button, Modal и Main из их файлов.
-//    - Импортируйте эти компоненты в тех местах, где они используются.
+import Main from "./components/Main"
 
 // 4. Создайте универсальный компонент Button:
 //    - Настройте компонент так, чтобы он:
@@ -46,44 +33,5 @@ export default function App() {
   );
 }
 
-function Main({ isModalOpen, setIsModalOpen }) {
-  return (
-    <>
-      <h1 className="title">Универсальный модальный компонент</h1>
-      <Button variant="primary" onClick={() => setIsModalOpen(true)}>
-        Открыть модальное окно
-      </Button>
-      {isModalOpen && <Modal setIsModalOpen={setIsModalOpen}></Modal>}
-    </>
-  );
-}
 
-function Modal({ setIsModalOpen }) {
-  return (
-    <div className="overlay" onClick={() => setIsModalOpen(false)}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <Button variant="close" onClick={() => setIsModalOpen(false)}>
-          &times;
-        </Button>
-        <h2 className="modal__title">Подтвердите Свое действие</h2>
-        <div className="modal__body">
-          Вы уверены, что хотите продолжить? Это действие невозможно отменить.
-        </div>
-        <div className="modal__footer">
-          <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
-            Назад
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              alert("Ok");
-              setIsModalOpen(false);
-            }}
-          >
-            Да, подтвердить
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
+
