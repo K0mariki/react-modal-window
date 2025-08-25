@@ -59,22 +59,22 @@ function Modal({ setIsModalOpen }) {
   return (
     <div className="overlay" onClick={() => setIsModalOpen(false)}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="closeButton" onClick={() => setIsModalOpen(false)}>
+        <button className="button--close" onClick={() => setIsModalOpen(false)}>
           &times;
         </button>
-        <h2 className="modalHeader">Подтвердите Свое действие</h2>
-        <div className="modalBody">
+        <h2 className="modal__title">Подтвердите Свое действие</h2>
+        <div className="modal__body">
           Вы уверены, что хотите продолжить? Это действие невозможно отменить.
         </div>
-        <div className="modalFooter">
+        <div className="modal__footer">
           <button
             onClick={() => setIsModalOpen(false)}
-            className="secondaryButton"
+            className="button button--secondary"
           >
             Назад
           </button>
           <button
-            className="primaryButton"
+            className="button button--primary"
             onClick={() => {
               alert("Ok");
               setIsModalOpen(false);
@@ -90,7 +90,7 @@ function Modal({ setIsModalOpen }) {
 
 function Button({setIsModalOpen}) {
   return (
-    <button className="button" onClick={() => setIsModalOpen(true)}>
+    <button className="button button--primary" onClick={() => setIsModalOpen(true)}>
       Открыть модальное окно
     </button>
   );

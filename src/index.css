@@ -29,7 +29,6 @@ body {
   padding: 10px 20px;
   font-size: 1rem;
   color: #fff;
-  background: linear-gradient(45deg, #6a11cb, #2575fc);
   border: none;
   border-radius: 5px;
   cursor: pointer;
@@ -38,7 +37,6 @@ body {
 
 .button:hover {
   transform: scale(1.05);
-  background: linear-gradient(45deg, #2575fc, #6a11cb);
 }
 
 /* Modal overlay */
@@ -68,7 +66,7 @@ body {
 }
 
 /* Close button */
-.closeButton {
+.button--close {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -80,14 +78,14 @@ body {
 }
 
 /* Modal header */
-.modalHeader {
+.modal__header {
   font-size: 1.8rem;
   color: #333;
   margin-bottom: 15px;
 }
 
 /* Modal body */
-.modalBody {
+.modal__body {
   font-size: 1rem;
   color: #555;
   margin-bottom: 20px;
@@ -96,39 +94,31 @@ body {
 }
 
 /* Modal footer buttons */
-.modalFooter {
+.modal__footer {
   display: flex;
   gap: 10px;
   justify-content: flex-end;
 }
 
-.secondaryButton {
-  padding: 10px 20px;
-  font-size: 1rem;
+.button--secondary {
+  padding: 9px 19;
   color: #666;
   background-color: #f0f0f0;
   border: 1px solid #ddd;
-  border-radius: 5px;
-  cursor: pointer;
 }
 
-.secondaryButton:hover {
+.button--secondary:hover {
   background-color: #e0e0e0;
 }
 
-.primaryButton {
-  padding: 10px 20px;
-  font-size: 1rem;
+.button--primary {
   color: #fff;
-  background: linear-gradient(45deg, #6a11cb, #2575fc);
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+  background: linear-gradient(to left, #c020f1, #8633e4, #c020f1);
+  background-size: 200%;
 }
 
-.primaryButton:hover {
-  transform: scale(1.05);
-  background: linear-gradient(45deg, #2575fc, #6a11cb);
+.button--primary:hover {
+  background-position: right;
 }
 
 /* Modal animation */
