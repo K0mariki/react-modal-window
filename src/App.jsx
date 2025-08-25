@@ -38,52 +38,60 @@ import "./index.css";
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  return <div className="app">
-    <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen}></Main>
-  </div>;
+  return (
+    <div className="app">
+      <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen}></Main>
+    </div>
+  );
 }
 
-function Main({isModalOpen, setIsModalOpen}) {
+function Main({ isModalOpen, setIsModalOpen }) {
   return (
     <>
-      <h1 className="title">Universal Modal Component</h1>
-      <button className="button" onClick={() => setIsModalOpen(true)}>
-        Open Modal
-      </button>
-
-      {isModalOpen && (
-        <div className="overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <button
-              className="closeButton"
-              onClick={() => setIsModalOpen(false)}
-            >
-              &times;
-            </button>
-            <h2 className="modalHeader">Confirm Your Action</h2>
-            <div className="modalBody">
-              Are you sure you want to proceed? This action cannot be undone.
-            </div>
-            <div className="modalFooter">
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="secondaryButton"
-              >
-                Cancel
-              </button>
-              <button
-                className="primaryButton"
-                onClick={() => {
-                  alert("Ok");
-                  setIsModalOpen(false);
-                }}
-              >
-                Yes, Continue
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <h1 className="title">Универсальный модальный компонент</h1>
+      <Button setIsModalOpen={setIsModalOpen}></Button>
+      {isModalOpen && <Modal setIsModalOpen={setIsModalOpen}></Modal>}
     </>
+  );
+}
+
+function Modal({ setIsModalOpen }) {
+  return (
+    <div className="overlay" onClick={() => setIsModalOpen(false)}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <button className="closeButton" onClick={() => setIsModalOpen(false)}>
+          &times;
+        </button>
+        <h2 className="modalHeader">Подтвердите Свое действие</h2>
+        <div className="modalBody">
+          Вы уверены, что хотите продолжить? Это действие невозможно отменить.
+        </div>
+        <div className="modalFooter">
+          <button
+            onClick={() => setIsModalOpen(false)}
+            className="secondaryButton"
+          >
+            Назад
+          </button>
+          <button
+            className="primaryButton"
+            onClick={() => {
+              alert("Ok");
+              setIsModalOpen(false);
+            }}
+          >
+            Да, подтвердить
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Button({setIsModalOpen}) {
+  return (
+    <button className="button" onClick={() => setIsModalOpen(true)}>
+      Открыть модальное окно
+    </button>
   );
 }
