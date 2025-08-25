@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./index.css";
+import Button from "./components/Button"
 
 //Rus
 // 1. Создайте отдельные компоненты:
@@ -49,7 +50,9 @@ function Main({ isModalOpen, setIsModalOpen }) {
   return (
     <>
       <h1 className="title">Универсальный модальный компонент</h1>
-      <Button setIsModalOpen={setIsModalOpen}></Button>
+      <Button variant="primary" onClick={() => setIsModalOpen(true)}>
+        Открыть модальное окно
+      </Button>
       {isModalOpen && <Modal setIsModalOpen={setIsModalOpen}></Modal>}
     </>
   );
@@ -59,39 +62,28 @@ function Modal({ setIsModalOpen }) {
   return (
     <div className="overlay" onClick={() => setIsModalOpen(false)}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="button--close" onClick={() => setIsModalOpen(false)}>
+        <Button variant="close" onClick={() => setIsModalOpen(false)}>
           &times;
-        </button>
+        </Button>
         <h2 className="modal__title">Подтвердите Свое действие</h2>
         <div className="modal__body">
           Вы уверены, что хотите продолжить? Это действие невозможно отменить.
         </div>
         <div className="modal__footer">
-          <button
-            onClick={() => setIsModalOpen(false)}
-            className="button button--secondary"
-          >
+          <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
             Назад
-          </button>
-          <button
-            className="button button--primary"
+          </Button>
+          <Button
+            variant="primary"
             onClick={() => {
               alert("Ok");
               setIsModalOpen(false);
             }}
           >
             Да, подтвердить
-          </button>
+          </Button>
         </div>
       </div>
     </div>
-  );
-}
-
-function Button({setIsModalOpen}) {
-  return (
-    <button className="button button--primary" onClick={() => setIsModalOpen(true)}>
-      Открыть модальное окно
-    </button>
   );
 }

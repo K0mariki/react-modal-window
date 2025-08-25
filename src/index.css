@@ -24,21 +24,6 @@ body {
   margin-bottom: 20px;
 }
 
-/* Button styles */
-.button {
-  padding: 10px 20px;
-  font-size: 1rem;
-  color: #fff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.3s ease;
-}
-
-.button:hover {
-  transform: scale(1.05);
-}
-
 /* Modal overlay */
 .overlay {
   position: fixed;
@@ -65,18 +50,6 @@ body {
   animation: fadeIn 0.3s ease;
 }
 
-/* Close button */
-.button--close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: #666;
-}
-
 /* Modal header */
 .modal__header {
   font-size: 1.8rem;
@@ -98,27 +71,6 @@ body {
   display: flex;
   gap: 10px;
   justify-content: flex-end;
-}
-
-.button--secondary {
-  padding: 9px 19;
-  color: #666;
-  background-color: #f0f0f0;
-  border: 1px solid #ddd;
-}
-
-.button--secondary:hover {
-  background-color: #e0e0e0;
-}
-
-.button--primary {
-  color: #fff;
-  background: linear-gradient(to left, #c020f1, #8633e4, #c020f1);
-  background-size: 200%;
-}
-
-.button--primary:hover {
-  background-position: right;
 }
 
 /* Modal animation */
