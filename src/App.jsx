@@ -1,37 +1,40 @@
 import { useState } from "react";
 import "./index.css";
-import Main from "./components/Main"
-
-// 4. Создайте универсальный компонент Button:
-//    - Настройте компонент так, чтобы он:
-//      - Принимал проп `children` для отображения текста внутри кнопки.
-//      - Принимал проп для изменения CSS-класса кнопки:
-//          - Например, класс "button" для одной стилизации и "closeButton" для другой.
-//      - Позволял добавлять разные функции в `onClick` (например, для закрытия модального окна).
-
-// 5. Создайте универсальный компонент Modal:
-//    - Настройте модальное окно с помощью следующих пропсов:
-//      - `title`: текст заголовка окна.
-//      - `content`: содержимое окна (текст или компоненты).
-//      - `showCloseButton`: флаг, который управляет отображением кнопки закрытия.
-
-// 6. Создайте функцию в App:
-//    - Напишите функцию в компоненте App, которую можно передавать через пропсы в компонент Button.
-//    - Эта функция будет выполнять какое-либо действие, например, открывать или закрывать модальное окно.
-
-// 7. Избавьтесь от "prop drilling":
-//    - Используйте технику component composition, чтобы передавать данные и функции напрямую между компонентами.
-//    - Это поможет избежать передачи пропсов через промежуточный компонент Main.
+import Main from "./components/Main";
+import Modal from "./components/Modal";
+import Button from "./components/Button";
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <div className="app">
-      <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen}></Main>
+      <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen}>
+        <Modal
+          setIsModalOpen={setIsModalOpen}
+          title="Подтвердите cвое действие"
+          content="Вы уверены, что хотите продолжить? Это действие невозможно отменить."
+          showCloseButton
+        >
+          <Button variant="close" onClick={() => setIsModalOpen(false)}>
+            &times;
+          </Button>
+          <div className="modal__footer">
+            <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
+              Назад
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                alert("Ok");
+                setIsModalOpen(false);
+              }}
+            >
+              Да, подтвердить
+            </Button>
+          </div>
+        </Modal>
+      </Main>
     </div>
   );
 }
-
-
-
